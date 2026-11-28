@@ -4,42 +4,43 @@ using System.Linq;
 
 HttpClient client = new HttpClient();
 
-//string responseBody = "";
 
-Console.WriteLine("Enter card");
 
-while (true)
-{
-    Console.WriteLine("Enter a card number (or 'q' to quit):");
-    string? input = Console.ReadLine();
 
-    if (string.IsNullOrWhiteSpace(input) || input.Equals("q", StringComparison.OrdinalIgnoreCase))
-    {
-        break;
-    }
+List<Endpoints> endpoints =
+[
+    new("Coreset", "https://marvelcdb.com/api/public/cards/core"),
+    new("Packs", "https://marvelcdb.com/api/public/packs")
+];
 
-    string response = await fetchCard(input.Trim());
-    Console.WriteLine(response);
-}
-async Task<string> fetchCard(string number)
+/*
+foreach (var endpoint in endpoints)
 {
     try
     {
-        string card = await client.GetStringAsync($"https://ringsdb.com/api/public/card/{number}");
-        Card? cardObj = JsonSerializer.Deserialize<Card>(card);
-        foreach (var prop in cardObj.GetType().GetProperties())
-        {
-            Console.WriteLine($"{prop.Name}: {prop.GetValue(cardObj)}");
-        }
-        return card;
+        string json = await client.GetStringAsync(endpoint.Url);
 
+        string mappe = Path.Combine("data", "raw", "marvel");
+        Directory.CreateDirectory(mappe);
+        if (!string.IsNullOrEmpty(mappe))
+        {
+            Directory.CreateDirectory(mappe);
+        }
+
+        string filsti = Path.Combine(mappe, $"{endpoint.Tittel}.json");
+        using var doc = JsonDocument.Parse(json);
+        string formatertJson = JsonSerializer.Serialize(doc, new JsonSerializerOptions { WriteIndented = true });
+        await File.WriteAllTextAsync(filsti, formatertJson);
     }
     catch (HttpRequestException e)
     {
         Console.WriteLine("Message :{0} ", e.Message);
-        return e.Message;
     }
 }
+*/
+/*
+}
+*/
 
 public record Card(
     [property: JsonPropertyName("type_code")] string TypeCode,
@@ -49,3 +50,4 @@ public record Card(
     [property: JsonPropertyName("name")] string Name);
 
 
+public record Endpoints(string Tittel, string Url);
