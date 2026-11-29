@@ -1,6 +1,8 @@
+using System.Text.Json.Serialization;
+
 namespace Deckbuilder.Models;
 
-public abstract class Card
+public class Card
 {
 public string? Attack { get; set;}
 public string? AttackCost { get; set;}
@@ -46,6 +48,7 @@ public string? LinkedCard { get; set;}
 public string? LinkedToCode { get; set;}
 public string? LinkedToName { get; set;}
 public string? Meta { get; set;}
+[JsonPropertyName("name")]
 public string? Name { get; set;}
 public string? OctgnId { get; set;}
 public string? PackCode { get; set;}
@@ -80,7 +83,9 @@ public string? Thwart { get; set;}
 public string? ThwartCost { get; set;}
 public string? ThwartStar { get; set;}
 public string? Traits { get; set;}
+[JsonPropertyName("type_code")]
 public string? TypeCode { get; set;}
+[JsonPropertyName("type_name")]
 public string? TypeName { get; set;}
 public string? Url { get; set;}
 

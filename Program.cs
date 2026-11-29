@@ -1,6 +1,5 @@
 ﻿using System.Text.Json;
-using System.Text.Json.Serialization;
-using System.Linq;
+using Deckbuilder.Models;
 
 HttpClient client = new HttpClient();
 
@@ -13,6 +12,9 @@ List<Endpoints> endpoints =
     new("Packs", "https://marvelcdb.com/api/public/packs")
 ];
 
+string mappe = Path.Combine("data", "raw", "marvel");
+string filsti = Path.Combine(mappe, "Coreset.json");
+
 /*
 foreach (var endpoint in endpoints)
 {
@@ -20,7 +22,7 @@ foreach (var endpoint in endpoints)
     {
         string json = await client.GetStringAsync(endpoint.Url);
 
-        string mappe = Path.Combine("data", "raw", "marvel");
+        
         Directory.CreateDirectory(mappe);
         if (!string.IsNullOrEmpty(mappe))
         {
@@ -42,12 +44,28 @@ foreach (var endpoint in endpoints)
 }
 */
 
+
+
+
+
+if (!File.Exists(filsti))
+{
+    List<Card> tomListe = [];
+    return;
+}
+
+string json = File.ReadAllText(filsti);
+List<Card>? items = JsonSerializer.Deserialize<List<Card>>(json);
+
+foreach (Card card in items ?? [])
+{
+    Console.WriteLine($"{card.Name}, {card.TypeName}, {card.TypeCode}");
+}
+/*
 public record Card(
     [property: JsonPropertyName("type_code")] string TypeCode,
     [property: JsonPropertyName("type_name")] string TypeName,
-    [property: JsonPropertyName("sphere_code")] string SphereCode,
-    [property: JsonPropertyName("sphere_name")] string SphereName,
     [property: JsonPropertyName("name")] string Name);
-
+*/
 
 public record Endpoints(string Tittel, string Url);
