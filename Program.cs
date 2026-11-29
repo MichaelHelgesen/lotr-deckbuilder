@@ -44,22 +44,20 @@ foreach (var endpoint in endpoints)
 }
 */
 
-
-
-
+filsti = Path.Combine(mappe, "Packs.json");
 
 if (!File.Exists(filsti))
 {
-    List<Card> tomListe = [];
+    List<Pack> tomListe = [];
     return;
 }
 
 string json = File.ReadAllText(filsti);
-List<Card>? items = JsonSerializer.Deserialize<List<Card>>(json);
+List<Pack>? items = JsonSerializer.Deserialize<List<Pack>>(json);
 
-foreach (Card card in items ?? [])
+foreach (Pack pack in items ?? [])
 {
-    Console.WriteLine($"{card.Name}, {card.TypeName}, {card.TypeCode}");
+    Console.WriteLine($"{pack.Available}");
 }
 /*
 public record Card(
