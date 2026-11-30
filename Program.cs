@@ -1,4 +1,5 @@
 ﻿using System.Text.Json;
+using System.Text.Json.Nodes;
 using Deckbuilder.Models;
 
 HttpClient client = new HttpClient();
@@ -53,12 +54,24 @@ if (!File.Exists(filsti))
 }
 
 string json = File.ReadAllText(filsti);
-List<Card>? items = JsonSerializer.Deserialize<List<Card>>(json);
+var root = JsonNode.Parse(json)!.AsArray();
 
+Console.WriteLine($"Antall kort i filen: {root[0]}");
+/*
+foreach (var item in root)
+{
+    Console.WriteLine(item);
+}
+*/
+//var linked_cards = JsonSerializer.Deserialize<List<Card>>(json)?.Where(c => !string.IsNullOrEmpty(c.LinkedCard)).ToList();
+
+List<Card>? items = JsonSerializer.Deserialize<List<Card>>(json);
+/*
 foreach (Card card in items ?? [])
 {
-    Console.WriteLine($"{card.LinkedCard}");
+    Console.WriteLine($"{card.LinkedToCode}");
 }
+*/
 /*
 public record Card(
     [property: JsonPropertyName("type_code")] string TypeCode,

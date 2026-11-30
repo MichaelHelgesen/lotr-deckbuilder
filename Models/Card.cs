@@ -9,7 +9,7 @@ public class Card
   [JsonPropertyName("attack_cost")]
   public int? AttackCost { get; set; }
   [JsonPropertyName("attack_star")]
-  public string? AttackStar { get; set; }
+  public bool? AttackStar { get; set; }
   [JsonPropertyName("back_flavor")]
   public string? BackFlavor { get; set; }
   [JsonPropertyName("back_text")]
@@ -19,13 +19,13 @@ public class Card
   [JsonPropertyName("base_threath")]
   public string? BaseThreat { get; set; }
   [JsonPropertyName("base_threat_fixed")]
-  public string? BaseThreatFixed { get; set; }
+  public bool? BaseThreatFixed { get; set; }
   [JsonPropertyName("base_threat_per_group")]
-  public string? BaseThreatPerGroup { get; set; }
+  public bool? BaseThreatPerGroup { get; set; }
   [JsonPropertyName("base_threat_star")]
-  public string? BaseThreatStar { get; set; }
+  public bool? BaseThreatStar { get; set; }
   [JsonPropertyName("boost")]
-  public string? Boost { get; set; }
+  public int? Boost { get; set; }
   public string? BoostStar { get; set; }
   [JsonPropertyName("card_set_code")]
   public string? CardSetCode { get; set; }
@@ -36,25 +36,25 @@ public class Card
   [JsonPropertyName("code")]
   public string? Code { get; set; }
   [JsonPropertyName("cost")]
-  public string? Cost { get; set; }
+  public int? Cost { get; set; }
   [JsonPropertyName("cost_per_hero")]
   public bool? CostPerHero { get; set; }
   [JsonPropertyName("cost_star")]
   public bool? CostStar { get; set; }
   [JsonPropertyName("deck_limit")]
-  public string? DeckLimit { get; set; }
+  public int? DeckLimit { get; set; }
   [JsonPropertyName("defense")]
   public int? Defense { get; set; }
   [JsonPropertyName("defense_star")]
-  public string? DefenseStar { get; set; }
+  public bool? DefenseStar { get; set; }
   [JsonPropertyName("double_sided")]
-  public string? DoubleSided { get; set; }
+  public bool? DoubleSided { get; set; }
   [JsonPropertyName("duplicated_by")]
-  public string? DuplicatedBy { get; set; }
+  public List<string>? DuplicatedBy { get; set; }
   [JsonPropertyName("errata")]
   public string? Errata { get; set; }
   [JsonPropertyName("escalation_threat")]
-  public string? EscalationThreat { get; set; }
+  public int? EscalationThreat { get; set; }
   [JsonPropertyName("escalation_threat_fixed")]
   public bool? EscalationThreatFixed { get; set; }
   [JsonPropertyName("escalation_threat_star")]
@@ -74,23 +74,23 @@ public class Card
   [JsonPropertyName("health_per_hero")]
   public bool? HealthPerHero { get; set; }
   [JsonPropertyName("health_star")]
-  public string? HealthStar { get; set; }
+  public bool? HealthStar { get; set; }
   [JsonPropertyName("hidden")]
-  public string? Hidden { get; set; }
+  public bool? Hidden { get; set; }
   [JsonPropertyName("illustrator")]
   public string? Illustrator { get; set; }
   [JsonPropertyName("imagesrc")]
   public string? Imagesrc { get; set; }
   [JsonPropertyName("is_unique")]
-  public string? IsUnique { get; set; }
-  [JsonPropertyName("linked_card")]
-  public string? LinkedCard { get; set; }
+  public bool? IsUnique { get; set; }
+  //[JsonPropertyName("linked_card")]
+  //public string? LinkedCard { get; set; }
   [JsonPropertyName("linked_to_code")]
   public string? LinkedToCode { get; set; }
   [JsonPropertyName("linked_to_name")]
   public string? LinkedToName { get; set; }
   [JsonPropertyName("meta")]
-  public string? Meta { get; set; }
+  public CardMeta? Meta { get; set; }
   [JsonPropertyName("name")]
   public string? Name { get; set; }
   [JsonPropertyName("octgn_id")]
@@ -102,7 +102,7 @@ public class Card
   [JsonPropertyName("pack_name")]
   public string? PackName { get; set; }
   [JsonPropertyName("permanent")]
-  public string? Permanent { get; set; }
+  public bool? Permanent { get; set; }
   [JsonPropertyName("position")]
   public int? Position { get; set; }
   [JsonPropertyName("quantity")]
@@ -114,29 +114,29 @@ public class Card
   [JsonPropertyName("real_traits")]
   public string? RealTraits { get; set; }
   [JsonPropertyName("recover_star")]
-  public string? RecoverStar { get; set; }
+  public bool? RecoverStar { get; set; }
   [JsonPropertyName("resource_energy")]
-  public string? ResourceEnergy { get; set; }
+  public int? ResourceEnergy { get; set; }
   [JsonPropertyName("resource_mental")]
-  public string? ResourceMental { get; set; }
+  public int? ResourceMental { get; set; }
   [JsonPropertyName("resource_physical")]
-  public string? ResourcePhysical { get; set; }
+  public int? ResourcePhysical { get; set; }
   [JsonPropertyName("resource_wild")]
-  public string? ResourceWild { get; set; }
+  public int? ResourceWild { get; set; }
   [JsonPropertyName("scheme")]
-  public string? Scheme { get; set; }
+  public int? Scheme { get; set; }
   [JsonPropertyName("scheme_acceleration")]
-  public string? SchemeAcceleration { get; set; }
+  public int? SchemeAcceleration { get; set; }
   [JsonPropertyName("scheme_crisis")]
-  public string? SchemeCrisis { get; set; }
+  public int? SchemeCrisis { get; set; }
   [JsonPropertyName("scheme_hazard")]
-  public string? SchemeHazard { get; set; }
+  public int? SchemeHazard { get; set; }
   [JsonPropertyName("scheme_star")]
-  public string? SchemeStar { get; set; }
+  public bool? SchemeStar { get; set; }
   [JsonPropertyName("set_position")]
-  public string? SetPosition { get; set; }
+  public int? SetPosition { get; set; }
   [JsonPropertyName("spoiler")]
-  public string? Spoiler { get; set; }
+  public int? Spoiler { get; set; }
   [JsonPropertyName("stage")]
   public string? Stage { get; set; }
   [JsonPropertyName("subname")]
@@ -144,19 +144,19 @@ public class Card
   [JsonPropertyName("text")]
   public string? Text { get; set; }
   [JsonPropertyName("threat")]
-  public string? Threat { get; set; }
+  public int? Threat { get; set; }
   [JsonPropertyName("threat_fixed")]
-  public string? ThreatFixed { get; set; }
+  public bool? ThreatFixed { get; set; }
   [JsonPropertyName("threat_per_group")]
-  public string? ThreatPerGroup { get; set; }
+  public bool? ThreatPerGroup { get; set; }
   [JsonPropertyName("threat_Star")]
-  public string? ThreatStar { get; set; }
+  public bool? ThreatStar { get; set; }
   [JsonPropertyName("thwart")]
   public int? Thwart { get; set; }
   [JsonPropertyName("thwart_cost")]
   public int? ThwartCost { get; set; }
   [JsonPropertyName("thwart_star")]
-  public string? ThwartStar { get; set; }
+  public bool? ThwartStar { get; set; }
   [JsonPropertyName("traits")]
   public string? Traits { get; set; }
   [JsonPropertyName("type_code")]
@@ -165,5 +165,16 @@ public class Card
   public string? TypeName { get; set; }
   [JsonPropertyName("url")]
   public string? Url { get; set; }
-
+    public sealed record CardMeta
+    {
+        [JsonPropertyName("colors")] 
+        public List<string>? Colors { get; init; }
+        [JsonPropertyName("offset")] 
+        public string? Offset { get; init; }
+    }
+    public sealed record CardDuplicatedBy
+    {
+        [JsonPropertyName("duplicated_by")]
+        public List<string>? test { get; init; }
+    }
 }
