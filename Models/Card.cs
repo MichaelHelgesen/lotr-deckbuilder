@@ -5,16 +5,16 @@ namespace Deckbuilder.Models;
 public class Card
 {
   [JsonPropertyName("attack")]
-  public string? Attack { get; set; }
-    [JsonPropertyName("attack_cost")]
-  public string? AttackCost { get; set; }
-    [JsonPropertyName("attack_star")]
+  public int? Attack { get; set; }
+  [JsonPropertyName("attack_cost")]
+  public int? AttackCost { get; set; }
+  [JsonPropertyName("attack_star")]
   public string? AttackStar { get; set; }
-    [JsonPropertyName("back_flavor")]
+  [JsonPropertyName("back_flavor")]
   public string? BackFlavor { get; set; }
-    [JsonPropertyName("back_text")]
+  [JsonPropertyName("back_text")]
   public string? BackText { get; set; }
-    [JsonPropertyName("backimagesrc")]
+  [JsonPropertyName("backimagesrc")]
   public string? Backimagesrc { get; set; }
   [JsonPropertyName("base_threath")]
   public string? BaseThreat { get; set; }
@@ -38,13 +38,13 @@ public class Card
   [JsonPropertyName("cost")]
   public string? Cost { get; set; }
   [JsonPropertyName("cost_per_hero")]
-  public string? CostPerHero { get; set; }
+  public bool? CostPerHero { get; set; }
   [JsonPropertyName("cost_star")]
-  public string? CostStar { get; set; }
+  public bool? CostStar { get; set; }
   [JsonPropertyName("deck_limit")]
   public string? DeckLimit { get; set; }
   [JsonPropertyName("defense")]
-  public string? Defense { get; set; }
+  public int? Defense { get; set; }
   [JsonPropertyName("defense_star")]
   public string? DefenseStar { get; set; }
   [JsonPropertyName("double_sided")]
@@ -56,9 +56,9 @@ public class Card
   [JsonPropertyName("escalation_threat")]
   public string? EscalationThreat { get; set; }
   [JsonPropertyName("escalation_threat_fixed")]
-  public string? EscalationThreatFixed { get; set; }
+  public bool? EscalationThreatFixed { get; set; }
   [JsonPropertyName("escalation_threat_star")]
-  public string? EscalationThreatStar { get; set; }
+  public bool? EscalationThreatStar { get; set; }
   [JsonPropertyName("faction_code")]
   public string? FactionCode { get; set; }
   [JsonPropertyName("faction_name")]
@@ -66,13 +66,13 @@ public class Card
   [JsonPropertyName("flavor")]
   public string? Flavor { get; set; }
   [JsonPropertyName("hand_size")]
-  public string? HandSize { get; set; }
-  [JsonPropertyName("health")] 
-  public string? Health { get; set; }
+  public int? HandSize { get; set; }
+  [JsonPropertyName("health")]
+  public int? Health { get; set; }
   [JsonPropertyName("health_per_group")]
-  public string? HealthPerGroup { get; set; }
+  public bool? HealthPerGroup { get; set; }
   [JsonPropertyName("health_per_hero")]
-  public string? HealthPerHero { get; set; }
+  public bool? HealthPerHero { get; set; }
   [JsonPropertyName("health_star")]
   public string? HealthStar { get; set; }
   [JsonPropertyName("hidden")]
@@ -98,15 +98,15 @@ public class Card
   [JsonPropertyName("pack_code")]
   public string? PackCode { get; set; }
   [JsonPropertyName("pack_legacy")]
-  public string? PackLegacy { get; set; }
+  public bool? PackLegacy { get; set; }
   [JsonPropertyName("pack_name")]
   public string? PackName { get; set; }
   [JsonPropertyName("permanent")]
   public string? Permanent { get; set; }
   [JsonPropertyName("position")]
-  public string? Position { get; set; }
+  public int? Position { get; set; }
   [JsonPropertyName("quantity")]
-  public string? Quantity { get; set; }
+  public int? Quantity { get; set; }
   [JsonPropertyName("real_name")]
   public string? RealName { get; set; }
   [JsonPropertyName("real_text")]
@@ -152,9 +152,9 @@ public class Card
   [JsonPropertyName("threat_Star")]
   public string? ThreatStar { get; set; }
   [JsonPropertyName("thwart")]
-  public string? Thwart { get; set; }
+  public int? Thwart { get; set; }
   [JsonPropertyName("thwart_cost")]
-  public string? ThwartCost { get; set; }
+  public int? ThwartCost { get; set; }
   [JsonPropertyName("thwart_star")]
   public string? ThwartStar { get; set; }
   [JsonPropertyName("traits")]
@@ -163,7 +163,7 @@ public class Card
   public string? TypeCode { get; set; }
   [JsonPropertyName("type_name")]
   public string? TypeName { get; set; }
-    [JsonPropertyName("url")]
+  [JsonPropertyName("url")]
   public string? Url { get; set; }
 
 }
