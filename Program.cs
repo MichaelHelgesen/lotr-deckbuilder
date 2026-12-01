@@ -1,6 +1,7 @@
 ﻿using System.Text.Json;
 using System.Text.Json.Nodes;
 using Deckbuilder.Models;
+using System.Linq;
 
 HttpClient client = new HttpClient();
 
@@ -56,22 +57,28 @@ if (!File.Exists(filsti))
 string json = File.ReadAllText(filsti);
 var root = JsonNode.Parse(json)!.AsArray();
 
-Console.WriteLine($"Antall kort i filen: {root[0]}");
-/*
-foreach (var item in root)
-{
-    Console.WriteLine(item);
-}
-*/
-//var linked_cards = JsonSerializer.Deserialize<List<Card>>(json)?.Where(c => !string.IsNullOrEmpty(c.LinkedCard)).ToList();
+var cardList = new List<Card>(); // List to store the linked_card objects
 
-List<Card>? items = JsonSerializer.Deserialize<List<Card>>(json);
-/*
-foreach (Card card in items ?? [])
+// Get the linked_card property from each card in the JSON array
+foreach (var node in root)
 {
-    Console.WriteLine($"{card.LinkedToCode}");
+    if (node?["linked_card"] != null)
+        cardList.Add(JsonSerializer.Deserialize<Card>(node?["linked_card"]));
 }
-*/
+
+Console.WriteLine($"Antall linked cards: {cardList.Count}");
+
+
+cardList.AddRange(JsonSerializer.Deserialize<List<Card>>(json));
+
+cardList = cardList.OrderBy(card => card.Code).ToList();
+
+foreach (Card card in cardList)
+{
+    Console.Write(card.Name + ": "); Console.Write(card.Code);
+    Console.WriteLine("-");
+}
+
 /*
 public record Card(
     [property: JsonPropertyName("type_code")] string TypeCode,
