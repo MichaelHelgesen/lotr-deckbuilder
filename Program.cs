@@ -1,23 +1,38 @@
-﻿using System.Text.Json;
+﻿using System.Linq;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using Deckbuilder.Models;
-using System.Linq;
-
-HttpClient client = new HttpClient();
-
-
+using lotr_deckbuilder.Clients;
+using lotr_deckbuilder.Data;
+using lotr_deckbuilder.Services;
 
 
-List<Endpoints> endpoints =
-[
-    new("Coreset", "https://marvelcdb.com/api/public/cards/core"),
-    new("Packs", "https://marvelcdb.com/api/public/packs")
-];
+/*
+List verbene. Skriv ned på papir alt programmet gjør. For eksempel: hente fra API, lagre rå fil, lese rå fil, gjøre om til objekter, flate ut koblede kort, vise i konsollen.
+
+Grupper verbene. Hvilke hører sammen? Hvert knippe blir et substantiv, altså en klasse. Gi dem navn selv.
+
+Flytt koden inn i klassene, ett knippe om gangen, og commit mellom hver flytting.
+
+Legg inn kommandoene fra punkt 1 (sync/list), så slipper du kommentar-av-og-på.
+ */
+
+/*
+ Verb:
+- Hente fra API
+- Lagre rå JSON-fil
+- Lese rå JSON-fil
+- Deserialisere rå JSON til objekt
+- Flate ut koblede kort
+
+ */
+
+/*
 
 string mappe = Path.Combine("data", "raw", "marvel");
 string filsti = Path.Combine(mappe, "Coreset.json");
 string packsFile = Path.Combine(mappe, "Packs.json");
-
+*/
 /*
 foreach (var endpoint in endpoints)
 {
@@ -46,14 +61,7 @@ foreach (var endpoint in endpoints)
 /*
 }
 */
-
-
-if (!File.Exists(filsti))
-{
-    List<Card> tomListe = [];
-    return;
-}
-
+/*
 string json = File.ReadAllText(filsti);
 var root = JsonNode.Parse(json)!.AsArray();
 
@@ -77,11 +85,6 @@ foreach (Card card in cardList)
     Console.WriteLine("-");
 }
 
-if (!File.Exists(packsFile))
-{
-    List<Pack> tomListePAcks = [];
-    return;
-}
 
 string jsonPAcks = File.ReadAllText(packsFile);
 
@@ -92,12 +95,18 @@ foreach (Pack pack in packList)
     Console.Write(pack.Name + ": "); Console.Write(pack.Code);
     Console.WriteLine("-");
 }
-
-/*
-public record Card(
-    [property: JsonPropertyName("type_code")] string TypeCode,
-    [property: JsonPropertyName("type_name")] string TypeName,
-    [property: JsonPropertyName("name")] string Name);
 */
 
-public record Endpoints(string Tittel, string Url);
+
+// 1. Opprett avhengighetene først
+using var httpClient = new HttpClient
+{
+    BaseAddress = new Uri("https://marvelcdb.com/api/public/")
+};
+
+var apiClient = new MarvelCdbClient(httpClient);
+var storage = new JsonFileStorage("Data");
+
+var dataSyncService = new DataSyncService(apiClient, storage);
+
+await dataSyncService.SyncAsync();
