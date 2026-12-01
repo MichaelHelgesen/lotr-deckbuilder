@@ -16,6 +16,7 @@ List<Endpoints> endpoints =
 
 string mappe = Path.Combine("data", "raw", "marvel");
 string filsti = Path.Combine(mappe, "Coreset.json");
+string packsFile = Path.Combine(mappe, "Packs.json");
 
 /*
 foreach (var endpoint in endpoints)
@@ -46,7 +47,6 @@ foreach (var endpoint in endpoints)
 }
 */
 
-filsti = Path.Combine(mappe, "Coreset.json");
 
 if (!File.Exists(filsti))
 {
@@ -66,8 +66,6 @@ foreach (var node in root)
         cardList.Add(JsonSerializer.Deserialize<Card>(node?["linked_card"]));
 }
 
-Console.WriteLine($"Antall linked cards: {cardList.Count}");
-
 
 cardList.AddRange(JsonSerializer.Deserialize<List<Card>>(json));
 
@@ -76,6 +74,22 @@ cardList = cardList.OrderBy(card => card.Code).ToList();
 foreach (Card card in cardList)
 {
     Console.Write(card.Name + ": "); Console.Write(card.Code);
+    Console.WriteLine("-");
+}
+
+if (!File.Exists(packsFile))
+{
+    List<Pack> tomListePAcks = [];
+    return;
+}
+
+string jsonPAcks = File.ReadAllText(packsFile);
+
+var packList = JsonSerializer.Deserialize<List<Pack>>(jsonPAcks).OrderBy(pack => pack.Id).ToList();
+
+foreach (Pack pack in packList)
+{
+    Console.Write(pack.Name + ": "); Console.Write(pack.Code);
     Console.WriteLine("-");
 }
 

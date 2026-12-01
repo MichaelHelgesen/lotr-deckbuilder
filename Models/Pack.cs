@@ -9,15 +9,15 @@ public class Pack
     [JsonPropertyName("code")]
     public string? Code { get; set; }
     [JsonPropertyName("id")]
-    public string? Id { get; set; }
+    public int? Id { get; set; }
     [JsonPropertyName("known")]
-    public string? Known { get; set; }
+    public int? Known { get; set; }
     [JsonPropertyName("name")]
     public string? Name { get; set; }
     [JsonPropertyName("position")]
-    public string? Position { get; set; }
+    public int? Position { get; set; }
     [JsonPropertyName("total")]
-    public string? Total { get; set; }
+    public int? Total { get; set; }
     [JsonPropertyName("url")]
     public string? Url { get; set; }
 }
